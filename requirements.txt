@@ -1,0 +1,25 @@
+# Works locally and on Streamlit Community Cloud (Python 3.10 - 3.13; choose 3.12 on Cloud)
+# CPU-only PyTorch: ~200 MB instead of ~3 GB of GPU libraries the free tier can't use.
+# (uv takes torch from this index; if uv fails, Cloud retries with pip, which also prefers the +cpu build)
+--extra-index-url https://download.pytorch.org/whl/cpu
+# torch must be 2.6+ : transformers refuses to load the GEC model's pytorch_model.bin on older torch (CVE-2025-32434)
+torch>=2.6
+numpy>=2
+transformers>=4.50,<5
+sentencepiece
+streamlit
+audio-recorder-streamlit
+groq
+langchain-core
+langchain-groq
+python-dotenv
+pydantic
+pandas
+plotly
+pillow
+
+# Only if you set ASR_BACKEND = "local" in config.py (Whisper medium on your own machine; also needs ffmpeg):
+# openai-whisper
+# Only for models_evaluation.py:
+# scikit-learn
+# nltk
